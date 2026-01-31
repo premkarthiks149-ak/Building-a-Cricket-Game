@@ -1,0 +1,172 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  text-align: center;
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  color: white;
+  padding: 20px;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: space-around;
+  background: #111;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.game-area button {
+  padding: 15px 30px;
+  margin: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: 8px;
+  border: none;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+#message {
+  margin-top: 20px;
+  font-size: 20px;
+  animation: fade 0.5s ease-in-out;
+}
+
+#restart {
+  margin-top: 20px;
+  padding: 10px 20px;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .scoreboard {
+    flex-direction: column;
+  }
+
+  .game-area button {
+    width: 80%;
+  }
+}
+
+body {
+  background: radial-gradient(circle, #1a2a6c, #000);
+  color: white;
+  text-align: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Stadium */
+.stadium {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  margin: 20px auto;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  background: linear-gradient(#1f7a1f, #145214);
+  overflow: hidden;
+}
+
+/* Ball */
+#ball {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: red;
+  border-radius: 50%;
+  top: 20px;
+  left: 10px;
+}
+
+/* Bat */
+#bat {
+  position: absolute;
+  width: 10px;
+  height: 60px;
+  background: #c68642;
+  right: 40px;
+  bottom: 20px;
+  transform-origin: bottom;
+}
+
+/* Wicket */
+#wicket {
+  position: absolute;
+  width: 20px;
+  height: 50px;
+  background: brown;
+  right: 20px;
+  bottom: 20px;
+}
+
+/* Animations */
+.bowl {
+  animation: bowl 0.8s linear;
+}
+
+@keyframes bowl {
+  from { left: 10px; }
+  to { left: 250px; }
+}
+
+.hit {
+  animation: hit 0.3s ease-in-out;
+}
+
+@keyframes hit {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(-40deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.ball-hit {
+  animation: ballHit 0.6s ease-out;
+}
+
+@keyframes ballHit {
+  from { top: 50px; left: 250px; }
+  to { top: -40px; left: 150px; }
+}
+
+.wicket-fall {
+  animation: fall 0.5s forwards;
+}
+
+@keyframes fall {
+  to { transform: rotate(90deg); }
+}
+
+/* Shake screen on wicket */
+.shake {
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .stadium {
+    width: 90%;
+  }
+}
